@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche Révision – Dire toutes les nuances de l'amour</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+  :root {
+    --ink: #1a1208;
+    --paper: #f5f0e8;
+    --paper-dark: #ede7d5;
+    --rose: #8b2e3a;
+    --rose-light: #c4606e;
+    --gold: #b8860b;
+    --gold-light: #d4a94a;
+    --blue-ink: #2c3e6b;
+    --line: rgba(26,18,8,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #2a1f14;
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--paper);
+    background-image: 
+      repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        var(--line) 31px,
+        var(--line) 32px
+      );
+    border-radius: 2px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(184,134,11,0.3);
+    padding: 3rem 3.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    left: 80px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: rgba(196, 96, 110, 0.35);
+  }
+
+  .page-header {
+    text-align: center;
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--gold);
+    position: relative;
+  }
+
+  .page-header::after {
+    content: '❧';
+    display: block;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-top: 0.5rem;
+  }
+
+  .subject-tag {
+    display: inline-block;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    border: 1px solid var(--rose-light);
+    padding: 0.2rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 0.8rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 0.3rem;
+  }
+
+  .subtitle {
+    font-style: italic;
+    color: var(--blue-ink);
+    font-size: 1.05rem;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 2rem;
+  }
+
+  .tab-btn {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.4rem 1rem;
+    border: 1.5px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover, .tab-btn.active {
+    background: var(--gold);
+    color: var(--paper);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 2rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--rose);
+    border-bottom: 1px solid var(--rose-light);
+    padding-bottom: 0.3rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  h2 .letter {
+    display: inline-flex;
+    width: 1.6rem; height: 1.6rem;
+    background: var(--rose);
+    color: white;
+    font-size: 0.85rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--blue-ink);
+    margin: 1rem 0 0.4rem;
+  }
+
+  p, li {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  ul { list-style: none; padding-left: 1.2rem; }
+  ul li::before { content: '→ '; color: var(--gold); font-weight: 600; }
+  ul li { margin-bottom: 0.3rem; }
+
+  .def-box {
+    background: var(--paper-dark);
+    border-left: 3px solid var(--rose);
+    padding: 0.7rem 1rem;
+    margin: 0.5rem 0 1rem;
+    border-radius: 0 2px 2px 0;
+    font-size: 0.95rem;
+  }
+
+  .def-box strong { color: var(--rose); }
+
+  .example {
+    font-style: italic;
+    color: var(--blue-ink);
+    font-size: 0.92rem;
+    margin-left: 1rem;
+    display: block;
+  }
+
+  .example::before { content: 'Ex. : '; font-style: normal; font-weight: 600; }
+
+  /* POEM BOX */
+  .poem-box {
+    background: var(--paper-dark);
+    border: 1px solid rgba(184,134,11,0.4);
+    border-radius: 2px;
+    padding: 1.2rem 1.5rem;
+    margin: 0.8rem 0;
+    font-style: italic;
+    line-height: 2;
+    font-size: 0.95rem;
+  }
+
+  .poem-box .poet {
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    text-align: right;
+  }
+
+  /* CARDS GRID */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+  }
+
+  .card {
+    background: var(--paper-dark);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 0.8rem 1rem;
+    border-top: 3px solid var(--rose);
+  }
+
+  .card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--rose);
+    margin-bottom: 0.4rem;
+  }
+
+  .card p { font-size: 0.88rem; line-height: 1.5; }
+
+  /* QUIZ */
+  .quiz-item {
+    background: var(--paper-dark);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .quiz-q {
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    font-size: 0.98rem;
+  }
+
+  .quiz-options { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .quiz-opt {
+    padding: 0.35rem 0.9rem;
+    border: 1.5px solid var(--blue-ink);
+    background: transparent;
+    color: var(--blue-ink);
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+
+  .quiz-opt:hover { background: var(--blue-ink); color: white; }
+  .quiz-opt.correct { background: #2e7d52; border-color: #2e7d52; color: white; }
+  .quiz-opt.wrong { background: var(--rose); border-color: var(--rose); color: white; }
+
+  .quiz-result {
+    margin-top: 0.5rem;
+    font-size: 0.88rem;
+    font-style: italic;
+    color: var(--blue-ink);
+    min-height: 1.2rem;
+  }
+
+  /* AUTEURS TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    margin-top: 0.5rem;
+  }
+
+  th {
+    font-family: 'Playfair Display', serif;
+    background: var(--rose);
+    color: white;
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td { background: var(--paper-dark); }
+
+  /* RIMES SCHEMA */
+  .rime-schema {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 0.4rem 0;
+  }
+
+  .rime-badge {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 2px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    font-style: normal;
+  }
+
+  .ra { background: #e8d5b7; color: #7a4a00; }
+  .rb { background: #d5e8d5; color: #2a5a2a; }
+  .rc { background: #d5d5e8; color: #2a2a7a; }
+  .rd { background: #e8d5e8; color: #6a2a6a; }
+  .re { background: #d5e8e8; color: #2a6a6a; }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 2px;
+    font-weight: 600;
+    vertical-align: middle;
+    margin-left: 0.3rem;
+  }
+
+  .badge-blue { background: #d5d5e8; color: #2a2a7a; }
+  .badge-rose { background: #e8d5d5; color: #7a2a2a; }
+
+  /* SCROLL */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--paper-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .page { padding: 1.5rem 1.5rem 3rem; }
+    h1 { font-size: 1.5rem; }
+    .page::before { left: 50px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="page-header">
+    <div class="subject-tag">Français · 4ème · Évaluation de séquence</div>
+    <h1>Dire toutes les nuances de l'amour</h1>
+    <p class="subtitle">Poésie · Figures de style · Versification · Grammaire</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('versification')">📐 Versification</button>
+    <button class="tab-btn" onclick="showTab('figures')">🖋 Figures de style</button>
+    <button class="tab-btn" onclick="showTab('poemes')">📜 Les poèmes</button>
+    <button class="tab-btn" onclick="showTab('grammaire')">⚙ Grammaire</button>
+    <button class="tab-btn" onclick="showTab('quiz')">✏ Quiz</button>
+  </div>
+
+  <!-- VERSIFICATION -->
+  <div class="tab-content active" id="tab-versification">
+
+    <div class="section">
+      <h2><span class="letter">A</span> Le poète joue avec les sons</h2>
+      <h3>Les rimes</h3>
+      <p>Les rimes sont des <strong>répétitions de sons en fin de vers</strong> qui font résonner les mots.</p>
+      <div style="margin-top:0.8rem;">
+        <div class="def-box">
+          <strong>Rimes plates / suivies</strong> — Schéma AABB (elles se suivent deux par deux)
+          <div class="rime-schema">
+            <span class="rime-badge ra">A</span><span class="rime-badge ra">A</span>
+            <span class="rime-badge rb">B</span><span class="rime-badge rb">B</span>
+          </div>
+        </div>
+        <div class="def-box">
+          <strong>Rimes croisées</strong> — Schéma ABAB (une rime en croise une autre)
+          <div class="rime-schema">
+            <span class="rime-badge ra">A</span><span class="rime-badge rb">B</span>
+            <span class="rime-badge ra">A</span><span class="rime-badge rb">B</span>
+          </div>
+        </div>
+        <div class="def-box">
+          <strong>Rimes embrassées</strong> — Schéma ABBA (une rime « prend dans ses bras » l'autre)
+          <div class="rime-schema">
+            <span class="rime-badge ra">A</span><span class="rime-badge rb">B</span>
+            <span class="rime-badge rb">B</span><span class="rime-badge ra">A</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>Les effets sonores</h3>
+      <div class="cards">
+        <div class="card">
+          <h4>Allitération</h4>
+          <p>Répétition d'un son <strong>consonantique</strong></p>
+          <span class="example">« Laisse-la s'élargir, cette sainte blessure. » (Musset)</span>
+        </div>
+        <div class="card">
+          <h4>Assonance</h4>
+          <p>Répétition d'un son <strong>vocalique</strong></p>
+          <span class="example">« Je fais souvent ce rêve étrange et pénétrant » (Verlaine)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="letter">B</span> Les vers et les strophes</h2>
+      <h3>Longueur des vers (métrique)</h3>
+      <div class="cards">
+        <div class="card"><h4>Hexasyllabe</h4><p>6 syllabes</p></div>
+        <div class="card"><h4>Octosyllabe</h4><p>8 syllabes</p></div>
+        <div class="card"><h4>Décasyllabe</h4><p>10 syllabes</p></div>
+        <div class="card" style="border-top-color:var(--gold)"><h4>Alexandrin ⭐</h4><p>12 syllabes · le plus courant en poésie classique</p></div>
+      </div>
+
+      <h3>Les strophes</h3>
+      <ul>
+        <li><strong>Tercet</strong> = 3 vers</li>
+        <li><strong>Quatrain</strong> = 4 vers</li>
+        <li><strong>Sonnet</strong> = 2 quatrains + 2 tercets (forme fixe classique)</li>
+      </ul>
+
+      <h3>Le Sonnet – exemple de Ronsard</h3>
+      <div class="def-box" style="border-left-color:var(--gold)">
+        Structure du sonnet : <strong>2 quatrains (rimes embrassées ABBA ABBA) + 2 tercets (CCD EDE ou CDC DCD…)</strong>
+      </div>
+      <div class="poem-box">
+        Comme on voit sur la branche, au mois de mai, la rose, <span class="rime-badge ra" style="font-size:0.75rem">A</span><br>
+        En sa belle jeunesse, en sa première fleur, <span class="rime-badge rb" style="font-size:0.75rem">B</span><br>
+        Rendre le ciel jaloux de sa vive couleur, <span class="rime-badge rb" style="font-size:0.75rem">B</span><br>
+        Quand l'aube, de ses pleurs, au point du jour l'arrose ; <span class="rime-badge ra" style="font-size:0.75rem">A</span>
+        <div class="poet">Pierre de Ronsard, « Amours de Marie », 1556</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="letter">C</span> Bien compter les syllabes</h2>
+      <div class="def-box">
+        <strong>Le « e » muet</strong> — Le « e » ne compte pas comme syllabe :
+        <ul style="margin-top:0.4rem">
+          <li>S'il est devant une voyelle ou un h muet</li>
+          <li>S'il est en fin de vers</li>
+          <li>Il compte s'il est devant une consonne</li>
+        </ul>
+        <span class="example">« La fenêtr(e) palpit(e) et la porte respir(e) » = alexandrin (12)</span>
+      </div>
+
+      <h3>La césure et le rythme</h3>
+      <ul>
+        <li><strong>Césure</strong> = pause à l'intérieur du vers (respiration)</li>
+        <li>Alexandrin : césure entre les deux hémistiches → <strong>6 // 6</strong></li>
+        <li>Rythme 3/3/3/3 = harmonie · Rythme 2/4 ou 4/2 = dynamisme</li>
+      </ul>
+
+      <h3>Figures de répétition</h3>
+      <div class="def-box">
+        <strong>Anaphore</strong> — Répétition d'un mot ou expression en <em>tête</em> de vers
+        <span class="example">« N'écris pas ! » (Desbordes-Valmore) — répété à chaque strophe</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIGURES DE STYLE -->
+  <div class="tab-content" id="tab-figures">
+
+    <div class="section">
+      <h2><span class="letter">A</span> Figures d'image</h2>
+
+      <div class="def-box">
+        <strong>Comparaison</strong> — Rapproche deux éléments <em>avec</em> un outil de comparaison
+        <br><small>Outils : <em>comme, tel, semblable à, pareil à, ressembler à…</em></small>
+        <span class="example">« Les nuages avancent dans le ciel <u>comme</u> un troupeau de moutons. »</span>
+      </div>
+
+      <div class="def-box">
+        <strong>Métaphore</strong> — Rapproche deux éléments <em>sans</em> outil de comparaison
+        <span class="example">« Le train <em>serpente</em> entre les montagnes. »</span>
+        <span class="example">« Je buvais, crispé comme un extravagant, / Dans son œil, ciel livide où germe l'ouragan. » (Baudelaire) — <em>l'œil</em> est un ciel</span>
+      </div>
+
+      <div class="def-box">
+        <strong>Personnification</strong> — Attribuer des caractéristiques humaines à un animal, un objet ou une idée abstraite
+        <span class="example">« Ainsi Amour inconstamment me mène. » (Labé) — l'Amour agit comme une personne</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="letter">B</span> Figures d'amplification et d'opposition</h2>
+
+      <div class="def-box">
+        <strong>Hyperbole</strong> — Exagération pour mettre en valeur un propos
+        <span class="example">« Nous mourons de faim. »</span>
+        <span class="example">« Je me meurs. » (Sappho — hyperbole de l'amour fou)</span>
+      </div>
+
+      <div class="def-box">
+        <strong>Antithèse</strong> — Rapproche deux mots/idées de sens opposé pour créer un contraste
+        <span class="example">« Je vis, je meurs ; je me brûle et me noie. » (Labé)</span>
+        <span class="example">« L'Islande est une terre de glace et de feu. »</span>
+      </div>
+
+      <div class="def-box">
+        <strong>Litote</strong> — Atténue pour mieux renforcer · souvent à la forme négative
+        <span class="example">« Ce n'est pas mal ! » = C'est très bien</span>
+      </div>
+
+      <div class="def-box">
+        <strong>Antiphrase</strong> — Dit le contraire de ce qu'on pense · exprime souvent l'ironie
+        <span class="example">« Bravo ! Tu as tout cassé ! »</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="letter">C</span> Autres figures</h2>
+
+      <div class="def-box">
+        <strong>Périphrase</strong> — Remplace un mot par une expression composée
+        <span class="example">« Le roi des animaux » = le lion</span>
+        <span class="example">« La ville lumière » = Paris</span>
+      </div>
+
+      <div class="def-box">
+        <strong>Anaphore</strong> — Répétition d'un mot/expression en début de vers ou de phrase
+        <span class="example">« N'écris pas ! N'écris pas ! » (Desbordes-Valmore)</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="letter">D</span> Tableau récapitulatif</h2>
+      <table>
+        <tr><th>Figure</th><th>Définition courte</th><th>Mot-clé</th></tr>
+        <tr><td><strong>Comparaison</strong></td><td>Rapproche 2 éléments AVEC outil</td><td><em>comme, tel…</em></td></tr>
+        <tr><td><strong>Métaphore</strong></td><td>Rapproche 2 éléments SANS outil</td><td>image directe</td></tr>
+        <tr><td><strong>Personnification</strong></td><td>Donne vie humaine à un non-humain</td><td>humanisation</td></tr>
+        <tr><td><strong>Hyperbole</strong></td><td>Exagération</td><td>exagérer</td></tr>
+        <tr><td><strong>Antithèse</strong></td><td>Contraste entre deux opposés</td><td>opposition</td></tr>
+        <tr><td><strong>Litote</strong></td><td>Atténuer pour renforcer</td><td>forme négative</td></tr>
+        <tr><td><strong>Antiphrase</strong></td><td>Dire le contraire (ironie)</td><td>ironie</td></tr>
+        <tr><td><strong>Périphrase</strong></td><td>Remplacer un mot par plusieurs</td><td>désignation indirecte</td></tr>
+        <tr><td><strong>Anaphore</strong></td><td>Répétition en tête de vers</td><td>rythme, insistance</td></tr>
+        <tr><td><strong>Allitération</strong></td><td>Répétition d'un son consonne</td><td>musicalité</td></tr>
+        <tr><td><strong>Assonance</strong></td><td>Répétition d'un son voyelle</td><td>musicalité</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- POÈMES -->
+  <div class="tab-content" id="tab-poemes">
+
+    <div class="section">
+      <h2><span class="letter">A</span> L'amour fou</h2>
+
+      <h3>Texte 1 — Sappho (VIIe s. av. J.-C.)</h3>
+      <p><em>Ode à une femme aimée</em>, traduction de Boileau</p>
+      <div class="poem-box">
+        Heureux qui près de toi, pour toi seule soupire,<br>
+        Qui jouit du plaisir de t'entendre parler,<br>
+        Qui te voit quelquefois doucement lui sourire.<br>
+        Les Dieux dans son bonheur peuvent-ils l'égaler ?<br><br>
+        Je sens de veine en veine une subtile flamme<br>
+        Courir par tout mon corps, sitôt que je te vois<br>
+        Et dans les doux transports où s'égare mon âme<br>
+        Je ne saurais trouver de langue ni de voix.<br><br>
+        Un nuage confus se répand sur ma vue.<br>
+        Je n'entends plus : je tombe en de douces langueurs ;<br>
+        Et, pâle, sans haleine, interdite, éperdue,<br>
+        <em>Un frisson me saisit, je tremble, je me meurs.</em>
+        <div class="poet">Sappho — registre lyrique · amour fou · hyperboles</div>
+      </div>
+      <ul>
+        <li><strong>Registre :</strong> lyrique (expression des émotions)</li>
+        <li><strong>Figures :</strong> hyperboles (« je me meurs »), métaphores (« subtile flamme »)</li>
+        <li><strong>Structure :</strong> vers réguliers, rimes croisées</li>
+      </ul>
+
+      <h3>Texte 2 — Louise Labé, Sonnet 8 (1555)</h3>
+      <div class="poem-box">
+        Je vis, je meurs ; je me brûle et me noie ;<br>
+        J'ai chaud extrême en endurant froidure ;<br>
+        La vie m'est et trop molle et trop dure.<br>
+        J'ai grands ennuis entremêlés de joie.<br><br>
+        Tout à un coup je ris et je larmoie,<br>
+        Et en plaisir maint grief tourment j'endure ;<br>
+        Mon bien s'en va, et à jamais il dure ;<br>
+        Tout en un coup je sèche et je verdoie.
+        <div class="poet">Louise Labé, Œuvres, Sonnet 8, 1555 — antithèses · amour contradictoire</div>
+      </div>
+      <ul>
+        <li><strong>Forme :</strong> sonnet (quatrains visibles)</li>
+        <li><strong>Figure clé :</strong> antithèses omniprésentes (vivre/mourir, brûler/noyer, chaud/froid)</li>
+        <li><strong>Thème :</strong> l'amour est une expérience contradictoire et douloureuse</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2><span class="letter">B</span> L'amour fugace</h2>
+
+      <h3>Texte 1 — Arthur Rimbaud, « Roman » (1870)</h3>
+      <div class="poem-box">
+        On n'est pas sérieux, quand on a dix-sept ans.<br>
+        – Un beau soir, foin des bocks et de la limonade,<br>
+        Des cafés tapageurs aux lustres éclatants !<br>
+        On va sous les tilleuls verts de la promenade.<br><br>
+        <em>[…]</em><br><br>
+        Vous êtes amoureux. Loué jusqu'au mois d'août.<br>
+        Vous êtes amoureux. – Vos sonnets la font rire.<br>
+        Tous vos amis s'en vont, vous êtes mauvais goût.<br>
+        – Puis l'adorée, un soir, a daigné vous écrire… !
+        <div class="poet">Arthur Rimbaud, Cahier de Douai, « Roman », 1870 — amour de jeunesse, fugace</div>
+      </div>
+      <ul>
+        <li><strong>Ton :</strong> léger, ironique, nostalgique</li>
+        <li><strong>Figure :</strong> anaphore (« On n'est pas sérieux… » au début et à la fin = structure circulaire)</li>
+        <li><strong>Thème :</strong> l'amour adolescent, éphémère</li>
+      </ul>
+
+      <h3>Texte 2 — Charles Baudelaire, « À une passante » (1857)</h3>
+      <div class="poem-box">
+        La rue assourdissante autour de moi hurlait.<br>
+        Longue, mince, en grand deuil, douleur majestueuse,<br>
+        Une femme passa, d'une main fastueuse<br>
+        Soulevant, balançant le feston et l'ourlet ;<br><br>
+        Agile et noble, avec sa jambe de statue.<br>
+        Moi, je buvais, crispé comme un extravagant,<br>
+        Dans son œil, ciel livide où germe l'ouragan,<br>
+        La douceur qui fascine et le plaisir qui tue.
+        <div class="poet">Charles Baudelaire, Les Fleurs du mal, « À une passante », 1857</div>
+      </div>
+      <ul>
+        <li><strong>Forme :</strong> sonnet</li>
+        <li><strong>Figures :</strong> métaphore (« son œil, ciel livide »), comparaison (« crispé comme un extravagant »), antithèse (« la douceur qui fascine et le plaisir qui tue »)</li>
+        <li><strong>Thème :</strong> coup de foudre pour une inconnue qui disparaît</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2><span class="letter">C</span> L'amour triste / douloureux</h2>
+
+      <h3>Texte 1 — Marceline Desbordes-Valmore, « N'écris pas » (1860)</h3>
+      <div class="poem-box">
+        N'écris pas. Je suis triste, et je voudrais m'éteindre.<br>
+        Les beaux étés sans toi, c'est la nuit sans flambeau.<br>
+        J'ai refermé mes bras qui ne peuvent t'atteindre,<br>
+        Et frapper à mon cœur, c'est frapper au tombeau.<br>
+        <strong>N'écris pas !</strong>
+        <div class="poet">Marceline Desbordes-Valmore, Poésies posthumes, 1860</div>
+      </div>
+      <ul>
+        <li><strong>Figure clé :</strong> anaphore de « N'écris pas ! » (refrain = insistance, douleur)</li>
+        <li><strong>Figures :</strong> métaphores (« la nuit sans flambeau »), antithèse (vouloir/ne pas pouvoir)</li>
+        <li><strong>Thème :</strong> amour et absence, souffrance de l'éloignement</li>
+      </ul>
+
+      <h3>Auteurs à connaître</h3>
+      <table>
+        <tr><th>Auteur</th><th>Époque</th><th>Œuvre clé</th><th>Thème</th></tr>
+        <tr><td>Sappho</td><td>VIIe s. av. J.-C.</td><td>Ode à une femme aimée</td><td>Amour fou, corps</td></tr>
+        <tr><td>Ronsard</td><td>XVIe s.</td><td>Amours de Marie (1556)</td><td>Sonnet, beauté éphémère</td></tr>
+        <tr><td>Louise Labé</td><td>XVIe s.</td><td>Sonnet 8 (1555)</td><td>Contradictions de l'amour</td></tr>
+        <tr><td>Rimbaud</td><td>XIXe s.</td><td>« Roman » (1870)</td><td>Amour de jeunesse</td></tr>
+        <tr><td>Baudelaire</td><td>XIXe s.</td><td>Les Fleurs du mal (1857)</td><td>Amour fugace, spleen</td></tr>
+        <tr><td>Desbordes-Valmore</td><td>XIXe s.</td><td>« N'écris pas » (1860)</td><td>Absence, douleur</td></tr>
+        <tr><td>Christian Bobin</td><td>XXe s.</td><td>La plus que vive (1996)</td><td>Amour et deuil</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- GRAMMAIRE -->
+  <div class="tab-content" id="tab-grammaire">
+
+    <div class="section">
+      <h2><span class="letter">A</span> Natures et fonctions des mots</h2>
+      <p>Il faut savoir <strong>identifier la nature</strong> (ce qu'est un mot) ET <strong>la fonction</strong> (ce qu'il fait dans la phrase).</p>
+
+      <h3>Les natures principales</h3>
+      <div class="cards">
+        <div class="card"><h4>Nom</h4><p>Désigne une personne, chose, idée. <em>Ex. : amour, poète</em></p></div>
+        <div class="card"><h4>Adjectif</h4><p>Qualifie le nom. <em>Ex. : doux, subtile</em></p></div>
+        <div class="card"><h4>Verbe</h4><p>Action ou état. <em>Ex. : soupire, tremble</em></p></div>
+        <div class="card"><h4>Pronom</h4><p>Remplace le nom. <em>Ex. : je, toi, elle</em></p></div>
+        <div class="card"><h4>Adverbe</h4><p>Modifie un verbe/adjectif. <em>Ex. : doucement, toujours</em></p></div>
+        <div class="card"><h4>Préposition</h4><p>Introduit un complément. <em>Ex. : de, dans, sur, pour</em></p></div>
+      </div>
+
+      <h3>Les fonctions principales</h3>
+      <div class="cards">
+        <div class="card"><h4>Sujet</h4><p>Fait l'action du verbe. <em>Ex. : <u>Je</u> tremble.</em></p></div>
+        <div class="card"><h4>COD</h4><p>Complément d'objet direct (sans préposition). <em>Ex. : Je te <u>vois</u>.</em></p></div>
+        <div class="card"><h4>COI</h4><p>Complément d'objet indirect (avec préposition). <em>Ex. : Je pense <u>à toi</u>.</em></p></div>
+        <div class="card"><h4>Épithète</h4><p>Adjectif lié directement au nom. <em>Ex. : la <u>subtile</u> flamme</em></p></div>
+        <div class="card"><h4>Attribut du sujet</h4><p>Après verbe d'état. <em>Ex. : Tu es <u>belle</u>.</em></p></div>
+        <div class="card"><h4>Complément circ.</h4><p>CC de lieu, temps, manière… <em>Ex. : <u>doucement</u></em></p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="letter">B</span> Les expansions du nom</h2>
+      <p>Elles précisent ou enrichissent le nom noyau. Il faut savoir les <strong>repérer, les nommer et indiquer leur nature et leur fonction</strong>.</p>
+
+      <div class="def-box">
+        <strong>Épithète</strong> — Adjectif directement lié au nom (avant ou après)
+        <span class="example">« une <u>subtile</u> flamme » — <em>subtile</em> : adjectif, épithète de <em>flamme</em></span>
+      </div>
+      <div class="def-box">
+        <strong>Complément du nom (CDN)</strong> — Groupe nominal introduit par une préposition
+        <span class="example">« Le plaisir <u>de t'entendre</u> » — CDN de <em>plaisir</em></span>
+      </div>
+      <div class="def-box">
+        <strong>Proposition subordonnée relative</strong> — Commence par un pronom relatif (qui, que, dont, où…)
+        <span class="example">« la femme <u>qui passa</u> » — PSR, épithète de <em>femme</em></span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="letter">C</span> Vocabulaire des sentiments</h2>
+      <div class="cards">
+        <div class="card"><h4>La joie</h4><p>bonheur, allégresse, euphorie, ravissement, délice</p></div>
+        <div class="card"><h4>La tristesse</h4><p>mélancolie, spleen, chagrin, abattement, douleur</p></div>
+        <div class="card"><h4>L'amour</h4><p>passion, tendresse, ardeur, flamme, désir, langueur</p></div>
+        <div class="card"><h4>La souffrance</h4><p>tourment, angoisse, détresse, désespoir, affliction</p></div>
+        <div class="card"><h4>L'inquiétude</h4><p>crainte, appréhension, trouble, émoi, frayeur</p></div>
+        <div class="card"><h4>Le lyrisme</h4><p>Expression des émotions personnelles du poète, souvent en lien avec l'amour</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="tab-content" id="tab-quiz">
+    <div class="section">
+      <h2><span class="letter">✎</span> Quiz d'entraînement</h2>
+      <p style="margin-bottom:1rem; font-style:italic; font-size:0.9rem;">Clique sur la bonne réponse !</p>
+
+      <div class="quiz-item">
+        <div class="quiz-q">1. « Je vis, je meurs ; je me brûle et me noie. » (Labé) — Quelle figure est utilisée ?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','C'est une antithèse : opposition de mots contraires (vivre/mourir, brûler/noyer)')">Hyperbole</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','Bravo ! Antithèse : mise en opposition de termes contraires pour créer un contraste fort.')">Antithèse</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','C'est une antithèse : opposition de mots contraires (vivre/mourir, brûler/noyer)')">Comparaison</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','C'est une antithèse : opposition de mots contraires (vivre/mourir, brûler/noyer)')">Métaphore</button>
+        </div>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">2. Un alexandrin possède combien de syllabes ?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','L'alexandrin = 12 syllabes.')">8</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','L'alexandrin = 12 syllabes.')">10</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','Parfait ! L'alexandrin a 12 syllabes, c'est le vers le plus courant en poésie française classique.')">12</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','L'alexandrin = 12 syllabes.')">14</button>
+        </div>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">3. « Bravo ! Tu as tout cassé ! » — Quelle figure est-ce ?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','Il s'agit d'une antiphrase : on dit le contraire de ce qu'on pense pour exprimer l'ironie.')">Litote</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','Il s'agit d'une antiphrase : on dit le contraire de ce qu'on pense pour exprimer l'ironie.')">Hyperbole</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','Exact ! Antiphrase = dire le contraire de ce qu'on pense (ironie).')">Antiphrase</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','Il s'agit d'une antiphrase : on dit le contraire de ce qu'on pense pour exprimer l'ironie.')">Anaphore</button>
+        </div>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">4. Le schéma de rimes ABAB correspond à quel type de rime ?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','ABAB = rimes croisées. AABB = plates. ABBA = embrassées.')">Rimes plates</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','Oui ! ABAB = rimes croisées (une rime en croise une autre).')">Rimes croisées</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','ABAB = rimes croisées. AABB = plates. ABBA = embrassées.')">Rimes embrassées</button>
+        </div>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">5. « Dans son œil, ciel livide où germe l'ouragan » (Baudelaire) — L'œil est comparé au ciel. Quelle figure ?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','Il n'y a pas de mot outil de comparaison (comme, tel…) → c'est une métaphore.')">Comparaison</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','Bravo ! Métaphore : rapprochement sans outil de comparaison. L'œil EST un ciel livide.')">Métaphore</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','Il n'y a pas de mot outil de comparaison (comme, tel…) → c'est une métaphore.')">Personnification</button>
+        </div>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">6. Un sonnet est composé de :</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','Un sonnet = 2 quatrains + 2 tercets.')">3 quatrains</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','Un sonnet = 2 quatrains + 2 tercets.')">4 tercets</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','Exact ! 2 quatrains (4 vers chacun) + 2 tercets (3 vers chacun) = 14 vers au total.')">2 quatrains + 2 tercets</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','Un sonnet = 2 quatrains + 2 tercets.')">2 quatrains + 1 tercet</button>
+        </div>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">7. « N'écris pas ! » répété en tête de strophe chez Desbordes-Valmore = ?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','La répétition en tête de vers/strophe s'appelle une anaphore.')">Allitération</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','Oui ! L'anaphore est la répétition d'un mot ou groupe de mots en début de vers ou de strophe.')">Anaphore</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','La répétition en tête de vers/strophe s'appelle une anaphore.')">Hyperbole</button>
+        </div>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">8. « subtile » dans « une subtile flamme » est un adjectif avec pour fonction :</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'correct','Oui ! Épithète = adjectif directement lié au nom (avant ou après), sans verbe entre les deux.')">Épithète</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','Attribut du sujet est séparé du nom par un verbe d'état (être, sembler…). Ici c'est épithète.')">Attribut du sujet</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','Le CDN est introduit par une préposition et est un groupe nominal. Ici c'est épithète.')">Complément du nom</button>
+        </div>
+        <div class="quiz-result"></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function answer(btn, result, explanation) {
+  const item = btn.closest('.quiz-item');
+  const resultDiv = item.querySelector('.quiz-result');
+  // Reset
+  item.querySelectorAll('.quiz-opt').forEach(b => {
+    b.classList.remove('correct','wrong');
+    b.disabled = false;
+  });
+  btn.classList.add(result);
+  resultDiv.textContent = (result === 'correct' ? '✓ ' : '✗ ') + explanation;
+  resultDiv.style.color = result === 'correct' ? '#2e7d52' : '#8b2e3a';
+  item.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+}
+</script>
+</body>
+</html>
