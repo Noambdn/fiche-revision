@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche de Révision – Histoire & Géo</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f2eb;
+  --paper: #faf8f3;
+  --ink: #1a1814;
+  --ink-light: #4a4640;
+  --ink-muted: #9a9488;
+  --border: #ddd8cc;
+  --border-dark: #c8c0b0;
+
+  --rouge: #c0392b;
+  --rouge-bg: #fdf0ef;
+  --rouge-border: #f0c4c0;
+
+  --bleu: #1a4f8a;
+  --bleu-bg: #eff4fc;
+  --bleu-border: #c0d4ee;
+
+  --vert: #1e6b45;
+  --vert-bg: #eef7f2;
+  --vert-border: #b8ddc8;
+
+  --ambre: #8a5a00;
+  --ambre-bg: #fdf5e6;
+  --ambre-border: #e8d4a0;
+
+  --violet: #5a2d8a;
+  --violet-bg: #f5f0fc;
+  --violet-border: #d4b8f0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+}
+
+/* ── NAV TABS ────────────────────────────── */
+.nav-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--paper);
+  border-bottom: 2px solid var(--border-dark);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-logo {
+  font-family: 'Crimson Pro', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  padding: 14px 20px 14px 0;
+  border-right: 1px solid var(--border);
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.2s, border-color 0.2s;
+  letter-spacing: 0.01em;
+}
+.nav-tab:hover { color: var(--ink); }
+.nav-tab .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.nav-tab[data-tab="accueil"] .dot { background: var(--ink); }
+.nav-tab[data-tab="lumieres"] .dot { background: var(--rouge); }
+.nav-tab[data-tab="revolution"] .dot { background: var(--violet); }
+.nav-tab[data-tab="metropoles"] .dot { background: var(--bleu); }
+.nav-tab[data-tab="migrations"] .dot { background: var(--vert); }
+
+.nav-tab.active { color: var(--ink); }
+.nav-tab[data-tab="accueil"].active { border-bottom-color: var(--ink); }
+.nav-tab[data-tab="lumieres"].active { border-bottom-color: var(--rouge); color: var(--rouge); }
+.nav-tab[data-tab="revolution"].active { border-bottom-color: var(--violet); color: var(--violet); }
+.nav-tab[data-tab="metropoles"].active { border-bottom-color: var(--bleu); color: var(--bleu); }
+.nav-tab[data-tab="migrations"].active { border-bottom-color: var(--vert); color: var(--vert); }
+
+/* ── PAGES ────────────────────────────────── */
+.page { display: none; }
+.page.active { display: block; animation: pageIn 0.3s ease; }
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ── PAGE ACCUEIL ────────────────────────── */
+.hero {
+  text-align: center;
+  padding: 60px 0 48px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+
+.hero-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--ink-light);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.chap-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.chap-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 28px 24px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.chap-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+}
+
+.chap-card[data-goto="lumieres"]::before { background: var(--rouge); }
+.chap-card[data-goto="revolution"]::before { background: var(--violet); }
+.chap-card[data-goto="metropoles"]::before { background: var(--bleu); }
+.chap-card[data-goto="migrations"]::before { background: var(--vert); }
+
+.chap-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.chap-card[data-goto="lumieres"]:hover { border-color: var(--rouge); }
+.chap-card[data-goto="revolution"]:hover { border-color: var(--violet); }
+.chap-card[data-goto="metropoles"]:hover { border-color: var(--bleu); }
+.chap-card[data-goto="migrations"]:hover { border-color: var(--vert); }
+
+.chap-card-matiere {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.chap-card[data-goto="lumieres"] .chap-card-matiere { color: var(--rouge); }
+.chap-card[data-goto="revolution"] .chap-card-matiere { color: var(--violet); }
+.chap-card[data-goto="metropoles"] .chap-card-matiere { color: var(--bleu); }
+.chap-card[data-goto="migrations"] .chap-card-matiere { color: var(--vert); }
+
+.chap-card h2 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.chap-card p {
+  font-size: 13px;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+
+.chap-card-arrow {
+  position: absolute;
+  bottom: 20px; right: 20px;
+  font-size: 18px;
+  opacity: 0.3;
+}
+
+/* Methode accueil */
+.methode-accueil {
+  background: var(--ambre-bg);
+  border: 1px solid var(--ambre-border);
+  border-radius: 12px;
+  padding: 28px 32px;
+}
+
+.methode-accueil-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ambre);
+  margin-bottom: 20px;
+}
+
+.methode-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.methode-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.methode-num {
+  font-family: 'Crimson Pro', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--ambre);
+  opacity: 0.25;
+  line-height: 1;
+}
+
+.methode-item h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.methode-item p {
+  font-size: 12.5px;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+
+.alert-box {
+  margin-top: 20px;
+  background: var(--rouge-bg);
+  border: 1px solid var(--rouge-border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--rouge);
+  font-weight: 500;
+}
+
+/* ── CHAPTER PAGE LAYOUT ─────────────────── */
+.chap-hero {
+  padding: 40px 0 36px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.chap-hero-left {}
+
+.chap-hero-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.chap-hero h1 {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  max-width: 600px;
+}
+
+.chap-hero-badge {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* ── SECTIONS ────────────────────────────── */
+.section { margin-bottom: 40px; }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.section-title-bar {
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.section-title h2 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── GRIDS ───────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.col-span { grid-column: 1 / -1; }
+
+/* ── INFO CARD ───────────────────────────── */
+.icard {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
+}
+
+.icard-rouge { background: var(--rouge-bg); border-color: var(--rouge-border); }
+.icard-bleu  { background: var(--bleu-bg);  border-color: var(--bleu-border); }
+.icard-vert  { background: var(--vert-bg);  border-color: var(--vert-border); }
+.icard-ambre { background: var(--ambre-bg); border-color: var(--ambre-border); }
+.icard-violet { background: var(--violet-bg); border-color: var(--violet-border); }
+
+.icard-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.icard h3 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.icard p, .icard li {
+  font-size: 13.5px;
+  color: var(--ink-light);
+  line-height: 1.65;
+}
+
+.icard ul { padding-left: 16px; }
+.icard li { margin-bottom: 5px; }
+
+/* ── DEF ROW ─────────────────────────────── */
+.def-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.def-item {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.def-word {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.def-text {
+  font-size: 12.5px;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+
+/* ── TIMELINE ────────────────────────────── */
+.timeline-wrapper {
+  position: relative;
+  padding-left: 0;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 120px 1px 1fr;
+  gap: 0 18px;
+  margin-bottom: 0;
+}
+
+.tl-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-align: right;
+  padding: 16px 0;
+  line-height: 1.3;
+}
+
+.tl-line-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tl-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid;
+  background: var(--paper);
+  flex-shrink: 0;
+  margin-top: 20px;
+  z-index: 1;
+}
+
+.tl-connector {
+  flex: 1;
+  width: 1px;
+  background: var(--border);
+}
+
+.tl-item:last-child .tl-connector { display: none; }
+
+.tl-content {
+  padding: 14px 0 14px 0;
+}
+
+.tl-event-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+
+.tl-event-desc {
+  font-size: 12.5px;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+
+.tl-avant-apres {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tl-avant, .tl-apres {
+  flex: 1;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.tl-avant {
+  background: #f8f0ef;
+  border: 1px solid #e8cac8;
+  color: var(--rouge);
+}
+
+.tl-apres {
+  background: #eef5ee;
+  border: 1px solid #b8d8b8;
+  color: var(--vert);
+}
+
+.tl-avant strong, .tl-apres strong {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  opacity: 0.7;
+}
+
+/* ── TABLE ───────────────────────────────── */
+.r-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--paper);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.r-table thead th {
+  padding: 12px 16px;
+  text-align: left;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.r-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-light);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.r-table tbody tr:last-child td { border-bottom: none; }
+.r-table tbody tr:hover td { background: var(--bg); }
+
+.r-table .td-label {
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+/* ── HIGHLIGHTS ──────────────────────────── */
+strong { font-weight: 600; color: var(--ink); }
+.hl-rouge { color: var(--rouge); font-weight: 500; }
+.hl-bleu  { color: var(--bleu);  font-weight: 500; }
+.hl-vert  { color: var(--vert);  font-weight: 500; }
+.hl-ambre { color: var(--ambre); font-weight: 500; }
+.hl-violet { color: var(--violet); font-weight: 500; }
+
+/* ── PROBL BOX ───────────────────────────── */
+.probl-box {
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 32px;
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ── RECAP BAR ───────────────────────────── */
+.recap-bar {
+  border-radius: 10px;
+  padding: 18px 22px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.recap-bar-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.recap-bar ul { padding-left: 14px; }
+.recap-bar li { font-size: 12.5px; line-height: 1.6; color: var(--ink-light); }
+
+/* ── LUMIERES THEME ──────────────────────── */
+.theme-lumieres .chap-hero-num { color: var(--rouge); }
+.theme-lumieres .chap-hero-badge { background: var(--rouge-bg); color: var(--rouge); border: 1px solid var(--rouge-border); }
+.theme-lumieres .section-title-bar { background: var(--rouge); }
+
+/* ── REVOLUTION THEME ────────────────────── */
+.theme-revolution .chap-hero-num { color: var(--violet); }
+.theme-revolution .chap-hero-badge { background: var(--violet-bg); color: var(--violet); border: 1px solid var(--violet-border); }
+.theme-revolution .section-title-bar { background: var(--violet); }
+.theme-revolution .tl-dot { border-color: var(--violet); }
+.theme-revolution .tl-date { color: var(--violet); }
+.theme-revolution .tl-event-title { color: var(--violet); }
+
+/* ── METROPOLES THEME ────────────────────── */
+.theme-metropoles .chap-hero-num { color: var(--bleu); }
+.theme-metropoles .chap-hero-badge { background: var(--bleu-bg); color: var(--bleu); border: 1px solid var(--bleu-border); }
+.theme-metropoles .section-title-bar { background: var(--bleu); }
+
+/* ── MIGRATIONS THEME ────────────────────── */
+.theme-migrations .chap-hero-num { color: var(--vert); }
+.theme-migrations .chap-hero-badge { background: var(--vert-bg); color: var(--vert); border: 1px solid var(--vert-border); }
+.theme-migrations .section-title-bar { background: var(--vert); }
+
+/* ── RESPONSIVE ──────────────────────────── */
+@media (max-width: 700px) {
+  .chap-cards { grid-template-columns: 1fr; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .methode-items { grid-template-columns: 1fr; }
+  .chap-hero { flex-direction: column; }
+  .tl-item { grid-template-columns: 90px 1px 1fr; }
+  .tl-date { font-size: 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-wrapper">
+  <div class="nav-inner">
+    <div class="nav-logo">📚 Révisions</div>
+    <div class="nav-tab active" data-tab="accueil" onclick="goPage('accueil')">
+      <span class="dot"></span> Accueil
+    </div>
+    <div class="nav-tab" data-tab="lumieres" onclick="goPage('lumieres')">
+      <span class="dot"></span> Lumières
+    </div>
+    <div class="nav-tab" data-tab="revolution" onclick="goPage('revolution')">
+      <span class="dot"></span> Révolution & Empire
+    </div>
+    <div class="nav-tab" data-tab="metropoles" onclick="goPage('metropoles')">
+      <span class="dot"></span> Métropoles
+    </div>
+    <div class="nav-tab" data-tab="migrations" onclick="goPage('migrations')">
+      <span class="dot"></span> Migrations
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE ACCUEIL                               -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-accueil" class="page active">
+  <div class="page-inner">
+    <div class="hero">
+      <div class="hero-label">Évaluation commune · Histoire & Géographie</div>
+      <h1>Fiche de Révision</h1>
+      <p class="hero-sub" style="margin-top:12px;">4 chapitres à maîtriser · clique sur un chapitre pour commencer</p>
+    </div>
+
+    <div class="chap-cards">
+      <div class="chap-card" data-goto="lumieres" onclick="goPage('lumieres')">
+        <div class="chap-card-matiere">Chap. 2 · Histoire</div>
+        <h2>L'Europe des Lumières</h2>
+        <p>Les nouvelles idées des philosophes, leur diffusion en Europe et la contestation de la monarchie absolue.</p>
+        <div class="chap-card-arrow">→</div>
+      </div>
+      <div class="chap-card" data-goto="revolution" onclick="goPage('revolution')">
+        <div class="chap-card-matiere">Chap. 3 · Histoire</div>
+        <h2>La Révolution française et l'Empire</h2>
+        <p>Les grandes étapes de 1789 à 1815, la République, la Terreur, Napoléon et la réorganisation de la France.</p>
+        <div class="chap-card-arrow">→</div>
+      </div>
+      <div class="chap-card" data-goto="metropoles" onclick="goPage('metropoles')">
+        <div class="chap-card-matiere">Chap. 2 · Géographie</div>
+        <h2>La hiérarchie des métropoles</h2>
+        <p>Les grandes villes mondiales, leur rôle dans la mondialisation et les inégalités qu'elles créent.</p>
+        <div class="chap-card-arrow">→</div>
+      </div>
+      <div class="chap-card" data-goto="migrations" onclick="goPage('migrations')">
+        <div class="chap-card-matiere">Chap. 3 · Géographie</div>
+        <h2>Les migrations dans le monde</h2>
+        <p>Les causes et conséquences des migrations internationales, les grands flux migratoires.</p>
+        <div class="chap-card-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="methode-accueil">
+      <div class="methode-accueil-title">⚙️ L'épreuve — 3 compétences attendues</div>
+      <div class="methode-items">
+        <div class="methode-item">
+          <div class="methode-num">01</div>
+          <h4>Questions sur documents</h4>
+          <p>Extraire les informations utiles et les reformuler avec tes propres mots. Ne pas recopier le document !</p>
+        </div>
+        <div class="methode-item">
+          <div class="methode-num">02</div>
+          <h4>Rédiger un texte</h4>
+          <p>Texte structuré en plusieurs paragraphes clairs, avec une introduction et une conclusion.</p>
+        </div>
+        <div class="methode-item">
+          <div class="methode-num">03</div>
+          <h4>Réaliser une carte</h4>
+          <p>Toujours mettre un <strong>titre</strong> et une <strong>légende</strong>. Apporter tes crayons de couleur !</p>
+        </div>
+      </div>
+      <div class="alert-box">⚠️ N'oublie pas : plusieurs copies doubles + tes crayons de couleur. Aucun prêt durant l'épreuve.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE LUMIÈRES                              -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-lumieres" class="page theme-lumieres">
+  <div class="page-inner">
+    <div class="chap-hero">
+      <div class="chap-hero-left">
+        <div class="chap-hero-num">Chapitre 2 · Histoire</div>
+        <h1>L'Europe des Lumières</h1>
+      </div>
+      <div class="chap-hero-badge">XVIIIᵉ siècle</div>
+    </div>
+
+    <!-- Problématique -->
+    <div class="probl-box icard-rouge">
+      ❓ <strong>Problématique :</strong> Les idées des Lumières remettent-elles en cause la société du XVIIIᵉ siècle ?
+    </div>
+
+    <!-- DÉFINITIONS -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>📖 Définitions à connaître</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="def-row">
+        <div class="def-item">
+          <div class="def-word" style="color:var(--rouge)">Monarchie absolue</div>
+          <div class="def-text">Régime politique dans lequel <strong>le roi détient tous les pouvoirs</strong> sans limitation. Ex : Louis XIV — « L'État c'est moi ».</div>
+        </div>
+        <div class="def-item">
+          <div class="def-word" style="color:var(--rouge)">Despote</div>
+          <div class="def-text">Roi qui a tous les pouvoirs et les utilise <strong>contre son peuple</strong> de façon autoritaire et cruelle.</div>
+        </div>
+        <div class="def-item">
+          <div class="def-word" style="color:var(--rouge)">Despote éclairé</div>
+          <div class="def-text">Roi absolu qui s'inspire des Lumières pour <strong>améliorer la vie de son peuple</strong>. Ex : Catherine II de Russie, Joseph II d'Autriche.</div>
+        </div>
+        <div class="def-item">
+          <div class="def-word" style="color:var(--rouge)">Les Lumières</div>
+          <div class="def-text">Mouvement intellectuel du XVIIIᵉ siècle qui veut <strong>changer la société</strong> grâce à la raison et de nouvelles idées.</div>
+        </div>
+        <div class="def-item">
+          <div class="def-word" style="color:var(--rouge)">L'Encyclopédie</div>
+          <div class="def-text">Grand recueil de connaissances rédigé par les philosophes sous la direction de <strong>Diderot</strong>. Outil majeur de diffusion des idées.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARTIE I -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>I — Les idées nouvelles des philosophes</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="icard col-span" style="margin-bottom:14px; background:#fdf7f0; border-color:#e8d0b0;">
+        <p style="font-size:13px; color:var(--ink-light);">Au XVIIIᵉ siècle, la situation est difficile : <strong>le roi a tous les pouvoirs</strong>, la société est inégale (clergé, noblesse, Tiers-État), et la population n'a presque aucun droit. Face à cela, les philosophes des Lumières proposent de <span class="hl-rouge">CHANGER</span> la société : créer des droits, des libertés, et éclairer le monde par la raison — d'où leur nom.</p>
+      </div>
+      <table class="r-table">
+        <thead>
+          <tr>
+            <th>Domaine</th>
+            <th>Avant les Lumières (XVIIIᵉ s.)</th>
+            <th>Idées nouvelles des philosophes</th>
+            <th>Auteur clé</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-label">🏛️ Politique</td>
+            <td>Le roi a tout le pouvoir <em>(monarchie absolue)</em></td>
+            <td>Le <strong>pouvoir appartient au peuple</strong>, pas à une seule personne. La loi doit être faite par le peuple.</td>
+            <td><span class="hl-rouge">Rousseau</span>, 1748</td>
+          </tr>
+          <tr>
+            <td class="td-label">👥 Société</td>
+            <td>La noblesse veut rester supérieure aux autres ordres. Les inégalités sont considérées comme naturelles.</td>
+            <td><strong>Tous les hommes sont égaux</strong> et libres par nature. Ils naissent, grandissent et meurent de la même manière.</td>
+            <td><span class="hl-rouge">Chevalier de Jancourt</span> (Encyclopédie, ~1750)</td>
+          </tr>
+          <tr>
+            <td class="td-label">⛪ Religion</td>
+            <td>La population devait avoir la même religion que le roi <em>(intolérance religieuse)</em></td>
+            <td><strong>Tolérance religieuse</strong> : chacun doit pouvoir pratiquer sa religion librement.</td>
+            <td><span class="hl-rouge">Voltaire</span>, Traité sur la tolérance, 1763</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PARTIE II -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>II — La diffusion des idées en Europe</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid-3">
+        <div class="icard">
+          <div class="icard-label">Diffusion 1</div>
+          <h3>☕ Cafés et salons</h3>
+          <p>Les nobles et bourgeois échangent et débattent des idées nouvelles dans les <strong>cafés et salons littéraires</strong>. Ces lieux sont des espaces de discussion libres.</p>
+        </div>
+        <div class="icard">
+          <div class="icard-label">Diffusion 2</div>
+          <h3>✉️ Échange de lettres</h3>
+          <p>Les philosophes des différents pays européens <strong>s'écrivent des lettres</strong> pour partager leurs réflexions et créer un réseau intellectuel à l'échelle de l'Europe.</p>
+        </div>
+        <div class="icard">
+          <div class="icard-label">Diffusion 3</div>
+          <h3>📚 L'Encyclopédie</h3>
+          <p>Recueil de livres dirigé par <strong>Diderot</strong>, rédigé par les philosophes. C'est le grand outil de diffusion des idées des Lumières dans toute l'Europe.</p>
+        </div>
+      </div>
+      <div class="icard icard-rouge" style="margin-top:14px;">
+        <div class="icard-label">Les philosophes principaux</div>
+        <p><strong>Français :</strong> Diderot, Voltaire, Rousseau, d'Alembert, Montesquieu &nbsp;|&nbsp; <strong>Également des Européens</strong> dans d'autres pays.</p>
+        <p style="margin-top:6px;">Les idées ne restent pas dans un seul pays — elles <span class="hl-rouge">se diffusent dans toute l'Europe</span>.</p>
+      </div>
+    </div>
+
+    <!-- PARTIE III -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>III — La contestation de la monarchie absolue</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid-2">
+        <div class="icard">
+          <div class="icard-label">En Europe : les despotes éclairés</div>
+          <h3>👑 Des rois qui s'inspirent des Lumières</h3>
+          <p>Catherine II de Russie et Joseph II d'Autriche sont des <strong>rois absolus</strong> qui réalisent des améliorations dans leur pays <strong>en s'inspirant des idées des Lumières</strong> pour améliorer la situation de leur peuple.</p>
+          <p style="margin-top:8px; color:var(--ink-muted); font-size:12px;">→ Ils restent des rois absolus mais s'inspirent des Lumières</p>
+        </div>
+        <div class="icard">
+          <div class="icard-label">L'exemple américain</div>
+          <h3>🗽 L'indépendance américaine (1783)</h3>
+          <ul>
+            <li>La côte Est de l'Amérique du Nord était des colonies <strong>anglaises</strong></li>
+            <li>Dans les années 1770, les colons <strong>s'opposent au roi d'Angleterre</strong> et veulent plus de droits</li>
+            <li>Ils déclarent leur indépendance → <strong>guerre</strong> contre l'Angleterre</li>
+            <li>Les Américains reçoivent l'aide des Français <em>(La Fayette)</em></li>
+            <li>Les États-Unis deviennent indépendants en <strong>1783</strong> et forment une République inspirée des Lumières</li>
+          </ul>
+        </div>
+      </div>
+      <div class="icard icard-rouge" style="margin-top:14px;">
+        <h3>⚡ Impact sur la France</h3>
+        <p>L'indépendance américaine montre aux Français qu'ils peuvent <span class="hl-rouge">eux aussi se révolter</span>. Une partie des Français souhaite s'inspirer du modèle américain pour le mettre en place en France. C'est un facteur déclenchant de la Révolution française.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE RÉVOLUTION & EMPIRE                   -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-revolution" class="page theme-revolution">
+  <div class="page-inner">
+    <div class="chap-hero">
+      <div class="chap-hero-left">
+        <div class="chap-hero-num">Chapitre 3 · Histoire</div>
+        <h1>La Révolution française et l'Empire</h1>
+      </div>
+      <div class="chap-hero-badge">1789 → 1815</div>
+    </div>
+
+    <!-- Problématique -->
+    <div class="probl-box icard-violet">
+      ❓ <strong>Problématique :</strong> Quelles sont les transformations politiques et sociales entraînées par la Révolution française et l'Empire ?
+    </div>
+
+    <!-- PARTIE I : RÉVOLUTION POLITIQUE -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>I — La Révolution française et ses étapes</h2>
+        <div class="section-line"></div>
+      </div>
+      <p style="font-size:13px; color:var(--ink-muted); margin-bottom:20px; font-style:italic;">Clique pour voir le détail de chaque événement</p>
+
+      <div class="timeline-wrapper">
+
+        <div class="tl-item">
+          <div class="tl-date" style="color:var(--violet)">20 juin<br>1789</div>
+          <div class="tl-line-col">
+            <div class="tl-dot" style="border-color:var(--violet); background:var(--violet-bg)"></div>
+            <div class="tl-connector"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-event-title">⚖️ Serment du Jeu de Paume</div>
+            <div class="tl-event-desc"><strong>Acteurs :</strong> les députés du Tiers-État (et quelques nobles). La salle de l'Assemblée leur est fermée par le roi. Ils se réunissent dans la salle du Jeu de Paume et jurent de ne pas se séparer jusqu'à l'adoption d'une Constitution.</div>
+            <div class="tl-avant-apres">
+              <div class="tl-avant"><strong>Avant</strong>Monarchie absolue — pas de Constitution</div>
+              <div class="tl-apres"><strong>Après</strong>La France aura une Constitution — fin de la monarchie absolue</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date" style="color:var(--violet)">14 juillet<br>1789</div>
+          <div class="tl-line-col">
+            <div class="tl-dot" style="border-color:var(--violet); background:var(--violet-bg)"></div>
+            <div class="tl-connector"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-event-title">🔒 Prise de la Bastille</div>
+            <div class="tl-event-desc"><strong>Acteurs :</strong> le peuple de Paris (Tiers-État). Ils s'arment, volent des canons, et envahissent la prison de la Bastille, symbole du pouvoir royal.</div>
+            <div class="tl-avant-apres">
+              <div class="tl-avant"><strong>Avant</strong>Le peuple n'a pas de pouvoir face au roi</div>
+              <div class="tl-apres"><strong>Après</strong>Le peuple a désormais du pouvoir — il peut agir</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date" style="color:var(--violet)">26 août<br>1789</div>
+          <div class="tl-line-col">
+            <div class="tl-dot" style="border-color:var(--violet); background:var(--violet-bg)"></div>
+            <div class="tl-connector"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-event-title">📜 Déclaration des droits de l'Homme et du citoyen (DDHC)</div>
+            <div class="tl-event-desc">Votée par l'Assemblée nationale. Elle donne des <strong>droits et libertés</strong> précis : égalité de tous les hommes, liberté, propriété, sûreté ; la loi faite par les représentants du peuple ; liberté de justice, d'expression, de religion. <span style="color:var(--violet); font-weight:500;">Texte fondamental encore valable aujourd'hui.</span></div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date" style="color:var(--violet)">10 août<br>1792</div>
+          <div class="tl-line-col">
+            <div class="tl-dot" style="border-color:var(--violet); background:var(--violet-bg)"></div>
+            <div class="tl-connector"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-event-title">🏰 Prise du château des Tuileries</div>
+            <div class="tl-event-desc"><strong>Acteurs :</strong> les Parisiens et les députés. Ils renversent le roi et envahissent le palais.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date" style="color:var(--violet)">21 sept.<br>1792</div>
+          <div class="tl-line-col">
+            <div class="tl-dot" style="border-color:var(--violet); background:var(--violet-bg)"></div>
+            <div class="tl-connector"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-event-title">🇫🇷 Abolition de la monarchie → 1ère République</div>
+            <div class="tl-event-desc">La Convention nationale déclare la République. La monarchie est officiellement abolie. Nouveau régime : représentants du peuple qui font les lois — il y a maintenant une Constitution.</div>
+            <div class="tl-avant-apres">
+              <div class="tl-avant"><strong>Avant</strong>Monarchie constitutionnelle</div>
+              <div class="tl-apres"><strong>Après</strong>République — fin de la monarchie</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LA 1ERE REPUBLIQUE -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>II — Les 3 moments de la 1ère République</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid-3">
+        <div class="icard icard-violet">
+          <div class="icard-label">1792 → 1795</div>
+          <h3>La Convention & La Terreur</h3>
+          <ul>
+            <li><strong>Institution :</strong> Robespierre à la tête du Comité de salut public</li>
+            <li><strong>Décisions :</strong> condamner les ennemis de la Révolution → des milliers de guillotinés</li>
+            <li><strong>Fin :</strong> Robespierre est renversé par ses opposants en <strong>1794</strong> — fin de la Terreur</li>
+          </ul>
+        </div>
+        <div class="icard">
+          <div class="icard-label">1795 → 1799</div>
+          <h3>Le Directoire</h3>
+          <ul>
+            <li><strong>5 directeurs</strong> dirigent le pays ensemble (d'où le nom)</li>
+            <li>Plusieurs personnes pour éviter qu'un seul homme ait tout le pouvoir comme Robespierre</li>
+            <li>Régime instable et inefficace</li>
+          </ul>
+        </div>
+        <div class="icard">
+          <div class="icard-label">1799 → 1804</div>
+          <h3>Le Consulat</h3>
+          <ul>
+            <li><strong>Napoléon Bonaparte</strong> prend le pouvoir par un <em>coup d'État</em></li>
+            <li>3 consuls dirigent, mais Napoléon est le 1er consul — c'est lui qui a vraiment le pouvoir</li>
+            <li>Il juge le Directoire trop inefficace</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- L'EMPIRE -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>III — Napoléon Iᵉʳ et l'Empire (1804–1815)</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid-2">
+        <div class="icard">
+          <div class="icard-label">La montée au pouvoir</div>
+          <h3>👑 Napoléon devient Empereur</h3>
+          <ul>
+            <li>Après un <strong>vote (plébiscite)</strong> de la population, Napoléon Bonaparte devient Empereur le <strong>2 décembre 1804</strong></li>
+            <li>Il y a maintenant un Empire → nouveau régime</li>
+            <li>Napoléon poursuit les guerres révolutionnaires et remporte de grandes victoires (Iéna, Austerlitz…)</li>
+          </ul>
+        </div>
+        <div class="icard">
+          <div class="icard-label">La chute</div>
+          <h3>⚔️ La coalition européenne</h3>
+          <ul>
+            <li>La France <strong>agrandit son territoire</strong> et domine d'autres États (Italie, Espagne…)</li>
+            <li>Face à cette domination, les <strong>pays européens se coalisent</strong> contre la France</li>
+            <li>En <strong>1815</strong>, Napoléon abdique → <em>fin de l'Empire</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- RÉORGANISATION -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>IV — La réorganisation de la société française</h2>
+        <div class="section-line"></div>
+      </div>
+      <table class="r-table">
+        <thead>
+          <tr>
+            <th>Domaine</th>
+            <th>Changement apporté</th>
+            <th>Détail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-label">💰 Économique</td>
+            <td>Liberté de commerce</td>
+            <td>Toute personne peut faire le commerce si elle paie l'administration (fin des corporations)</td>
+          </tr>
+          <tr>
+            <td class="td-label">🪙 Monétaire</td>
+            <td>Le franc germinal</td>
+            <td>Nouvelle monnaie unique utilisée dans tout l'Empire</td>
+          </tr>
+          <tr>
+            <td class="td-label">📏 Poids & mesures</td>
+            <td>Le mètre</td>
+            <td>Nouvelle unité de mesure standard adoptée en France (existe toujours)</td>
+          </tr>
+          <tr>
+            <td class="td-label">🗺️ Administrative</td>
+            <td>Les départements</td>
+            <td>La France est divisée en départements, chacun administré par un <strong>préfet</strong> nommé par le gouvernement</td>
+          </tr>
+          <tr>
+            <td class="td-label">⚖️ Juridique</td>
+            <td>Le Code civil</td>
+            <td>Recueil qui liste et clarifie toutes les lois françaises — <span class="hl-violet">existe encore aujourd'hui !</span></td>
+          </tr>
+          <tr>
+            <td class="td-label">🎖️ Politique</td>
+            <td>La Légion d'honneur</td>
+            <td>Créée par Napoléon pour récompenser les citoyens méritants (militaires et civils)</td>
+          </tr>
+          <tr>
+            <td class="td-label">🏫 Scolaire</td>
+            <td>Les lycées</td>
+            <td>Création des lycées pour former les futurs dirigeants. Après 12 ans, possibilité de cours militaires.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE MÉTROPOLES                            -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-metropoles" class="page theme-metropoles">
+  <div class="page-inner">
+    <div class="chap-hero">
+      <div class="chap-hero-left">
+        <div class="chap-hero-num">Chapitre 2 · Géographie</div>
+        <h1>La hiérarchie des métropoles dans la mondialisation</h1>
+      </div>
+      <div class="chap-hero-badge">Géo mondiale</div>
+    </div>
+
+    <!-- Définitions -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>📖 Définitions clés</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="def-row">
+        <div class="def-item">
+          <div class="def-word" style="color:var(--bleu)">Métropole</div>
+          <div class="def-text">Grande ville qui concentre des <strong>fonctions de commandement</strong> (politique, économique, culturel) et rayonne sur un territoire large.</div>
+        </div>
+        <div class="def-item">
+          <div class="def-word" style="color:var(--bleu)">Mondialisation</div>
+          <div class="def-text">Processus d'intensification des échanges (marchandises, personnes, capitaux, idées) à l'<strong>échelle mondiale</strong>.</div>
+        </div>
+        <div class="def-item">
+          <div class="def-word" style="color:var(--bleu)">Ville mondiale</div>
+          <div class="def-text">Métropole qui exerce un <strong>commandement à l'échelle mondiale</strong>. Ex : New York, Londres, Tokyo.</div>
+        </div>
+        <div class="def-item">
+          <div class="def-word" style="color:var(--bleu)">Hiérarchie urbaine</div>
+          <div class="def-text">Classement des villes selon leur <strong>influence et leur rayonnement</strong> : mondial, continental, national, régional.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HIÉRARCHIE -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>I — La hiérarchie des métropoles</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid-3">
+        <div class="icard icard-bleu">
+          <div class="icard-label">Niveau 1 — Sommet</div>
+          <h3>🌍 Villes mondiales (Global cities)</h3>
+          <p>Commandement à l'échelle mondiale. Concentrent les <strong>sièges des grandes entreprises, bourses financières, organisations internationales</strong>.</p>
+          <p style="margin-top:8px; font-size:12px; color:var(--bleu)"><strong>Ex :</strong> New York, Londres, Tokyo, Paris</p>
+        </div>
+        <div class="icard">
+          <div class="icard-label">Niveau 2</div>
+          <h3>🌐 Métropoles régionales</h3>
+          <p>Rayonnement à l'échelle d'un continent ou d'une grande région du monde. Importantes mais moins influentes que les villes mondiales.</p>
+          <p style="margin-top:8px; font-size:12px; color:var(--ink-muted)"><strong>Ex :</strong> São Paulo, Mumbai, Lagos, Dubaï</p>
+        </div>
+        <div class="icard">
+          <div class="icard-label">Niveau 3</div>
+          <h3>🏙️ Métropoles nationales</h3>
+          <p>Rayonnement à l'échelle d'un pays. Ce sont les grandes capitales ou grandes villes qui concentrent les fonctions nationales.</p>
+          <p style="margin-top:8px; font-size:12px; color:var(--ink-muted)"><strong>Ex :</strong> Lyon, Bordeaux, Marseille (en France)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CE QUI CARACTÉRISE -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>II — Ce qui caractérise une métropole</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid-2">
+        <div class="icard">
+          <div class="icard-label">Fonctions économiques</div>
+          <h3>💼 Centres de décision</h3>
+          <ul>
+            <li>Sièges sociaux des <strong>multinationales</strong></li>
+            <li>Bourses et centres financiers</li>
+            <li>Zones industrielles et technologiques</li>
+            <li>Grands centres commerciaux</li>
+          </ul>
+        </div>
+        <div class="icard">
+          <div class="icard-label">Fonctions de connexion</div>
+          <h3>✈️ Nœuds de transports</h3>
+          <ul>
+            <li><strong>Grands aéroports</strong> internationaux</li>
+            <li>Ports maritimes importants</li>
+            <li>Réseaux ferroviaires à grande vitesse</li>
+            <li>Connexion aux réseaux numériques mondiaux</li>
+          </ul>
+        </div>
+        <div class="icard">
+          <div class="icard-label">Fonctions culturelles</div>
+          <h3>🎓 Rayonnement intellectuel</h3>
+          <ul>
+            <li>Grandes <strong>universités</strong> et centres de recherche</li>
+            <li>Musées, opéras, institutions culturelles</li>
+            <li>Médias et industries créatives</li>
+          </ul>
+        </div>
+        <div class="icard">
+          <div class="icard-label">Fonctions politiques</div>
+          <h3>🏛️ Centres de pouvoir</h3>
+          <ul>
+            <li>Sièges d'<strong>organisations internationales</strong> (ONU, UE…)</li>
+            <li>Ambassades et consulats</li>
+            <li>Centres de décision politique nationale</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- INÉGALITÉS -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>III — Métropoles et inégalités</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid-2">
+        <div class="icard icard-bleu">
+          <h3>🔗 Métropoles interconnectées</h3>
+          <p>Les grandes métropoles sont reliées entre elles par des <strong>réseaux de transport, de communication et d'échanges financiers</strong>. Elles forment un réseau mondial de villes puissantes.</p>
+        </div>
+        <div class="icard icard-rouge">
+          <h3>⚠️ Des inégalités fortes</h3>
+          <p>La hiérarchie crée des <strong>inégalités</strong> : les villes mondiales concentrent les richesses et dominent, tandis que d'autres villes (surtout dans les pays pauvres) sont marginalisées et restent à l'écart de la mondialisation.</p>
+        </div>
+      </div>
+      <div class="icard" style="margin-top:14px;">
+        <div class="icard-label">À retenir pour la carte</div>
+        <h3>🗺️ Savoir localiser les grandes métropoles mondiales</h3>
+        <p>Les villes mondiales sont concentrées dans <span class="hl-bleu">3 grands pôles</span> : <strong>Amérique du Nord</strong> (New York, Los Angeles), <strong>Europe</strong> (Londres, Paris, Francfort), <strong>Asie de l'Est</strong> (Tokyo, Pékin, Shanghai, Singapour).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE MIGRATIONS                            -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-migrations" class="page theme-migrations">
+  <div class="page-inner">
+    <div class="chap-hero">
+      <div class="chap-hero-left">
+        <div class="chap-hero-num">Chapitre 3 · Géographie</div>
+        <h1>Les migrations dans le monde</h1>
+      </div>
+      <div class="chap-hero-badge">Géo mondiale</div>
+    </div>
+
+    <!-- Définitions -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>📖 Définitions clés</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="def-row">
+        <div class="def-item">
+          <div class="def-word" style="color:var(--vert)">Migration</div>
+          <div class="def-text">Déplacement d'une personne qui <strong>quitte son lieu de vie</strong> pour s'installer durablement ailleurs (autre pays ou région).</div>
+        </div>
+        <div class="def-item">
+          <div class="def-word" style="color:var(--vert)">Émigrant</div>
+          <div class="def-text">Personne qui <strong>quitte</strong> son pays d'origine. On émigre <em>de</em> quelque part.</div>
+        </div>
+        <div class="def-item">
+          <div class="def-word" style="color:var(--vert)">Immigrant</div>
+          <div class="def-text">Personne qui <strong>arrive</strong> dans un pays d'accueil. On immigre <em>vers</em> quelque part.</div>
+        </div>
+        <div class="def-item">
+          <div class="def-word" style="color:var(--vert)">Réfugié</div>
+          <div class="def-text">Personne qui fuit une <strong>guerre, une persécution</strong> ou une catastrophe et qui est reconnue par le droit international.</div>
+        </div>
+        <div class="def-item">
+          <div class="def-word" style="color:var(--vert)">Flux migratoire</div>
+          <div class="def-text">Ensemble des <strong>déplacements de population</strong> dans une direction donnée, sur une période donnée.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAUSES -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>I — Pourquoi migre-t-on ? Les causes</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid-2">
+        <div class="icard icard-rouge">
+          <div class="icard-label">Facteurs de répulsion (Push) — raisons de QUITTER</div>
+          <h3>🚨 Fuir son pays</h3>
+          <ul>
+            <li>🔴 <strong>Guerres et conflits armés</strong></li>
+            <li>🔴 <strong>Persécutions</strong> politiques, religieuses, ethniques</li>
+            <li>🔴 <strong>Pauvreté</strong> et manque de travail</li>
+            <li>🔴 <strong>Catastrophes naturelles</strong> (séismes, inondations)</li>
+            <li>🔴 <strong>Changement climatique</strong> (sécheresse, montée des eaux)</li>
+          </ul>
+        </div>
+        <div class="icard icard-vert">
+          <div class="icard-label">Facteurs d'attraction (Pull) — raisons d'ALLER vers</div>
+          <h3>✅ Rejoindre un pays</h3>
+          <ul>
+            <li>🟢 <strong>Meilleures conditions de vie</strong> et de travail</li>
+            <li>🟢 <strong>Accès à l'éducation</strong> et aux soins</li>
+            <li>🟢 Rejoindre de la <strong>famille</strong> (regroupement familial)</li>
+            <li>🟢 <strong>Études</strong> à l'étranger</li>
+            <li>🟢 Stabilité politique et liberté</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLUX -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>II — Les grands flux migratoires</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="icard col-span" style="margin-bottom:16px;">
+        <div class="icard-label">Sens général des migrations</div>
+        <h3>🌍 Du Sud vers le Nord</h3>
+        <p>Les migrations vont majoritairement des pays <strong>en développement</strong> (pauvres) vers les pays <strong>développés</strong> (riches). Mais il existe aussi des migrations Sud-Sud importantes.</p>
+      </div>
+      <table class="r-table">
+        <thead>
+          <tr>
+            <th>Région d'origine</th>
+            <th>Région d'accueil principale</th>
+            <th>Raisons principales</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-label">🌍 Afrique</td>
+            <td>Europe (France, Espagne, Italie…)</td>
+            <td>Pauvreté, conflits, recherche de travail</td>
+          </tr>
+          <tr>
+            <td class="td-label">🌎 Amérique Latine</td>
+            <td>États-Unis</td>
+            <td>Pauvreté, violence, recherche d'emploi</td>
+          </tr>
+          <tr>
+            <td class="td-label">🌏 Asie du Sud</td>
+            <td>Golfe Persique (Émirats, Qatar…)</td>
+            <td>Travail (construction, services)</td>
+          </tr>
+          <tr>
+            <td class="td-label">🌏 Asie (Chine, Inde…)</td>
+            <td>Europe, Amérique du Nord</td>
+            <td>Études, travail qualifié</td>
+          </tr>
+          <tr>
+            <td class="td-label">🌍 Afrique centrale</td>
+            <td>Afrique du Sud, pays voisins</td>
+            <td>Conflits, guerres (migrations Sud-Sud)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CONSÉQUENCES -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <h2>III — Conséquences et enjeux des migrations</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid-2">
+        <div class="icard">
+          <div class="icard-label">Pour les pays d'accueil</div>
+          <h3>🏠 Avantages & Défis</h3>
+          <ul>
+            <li>✅ Main d'œuvre supplémentaire dans les secteurs qui manquent de travailleurs</li>
+            <li>✅ Diversité culturelle et richesse humaine</li>
+            <li>✅ Apport démographique (vieillissement de la population)</li>
+            <li>⚠️ Pression sur les services publics (logement, école, santé)</li>
+            <li>⚠️ Débats politiques et tensions sociales autour de l'immigration</li>
+          </ul>
+        </div>
+        <div class="icard">
+          <div class="icard-label">Pour les pays d'origine</div>
+          <h3>🏡 Avantages & Défis</h3>
+          <ul>
+            <li>✅ <strong>Remises</strong> : l'argent envoyé par les migrants à leur famille soutient l'économie locale</li>
+            <li>✅ Transfert de compétences et de savoir-faire au retour</li>
+            <li>⚠️ <strong>Fuite des cerveaux</strong> (brain drain) : les personnes les plus qualifiées partent</li>
+            <li>⚠️ Perte de population active, vieillissement</li>
+          </ul>
+        </div>
+      </div>
+      <div class="icard icard-vert" style="margin-top:14px;">
+        <div class="icard-label">À retenir pour la carte</div>
+        <h3>🗺️ Représenter les migrations</h3>
+        <p>Sur une carte des migrations, on représente les <strong>flux par des flèches</strong> (épaisseur = importance du flux). Il faut indiquer les grandes régions d'émigration et d'immigration, et les principaux couloirs migratoires.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function goPage(tab) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + tab).classList.add('active');
+  document.querySelector('.nav-tab[data-tab="' + tab + '"]').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
